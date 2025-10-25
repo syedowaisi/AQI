@@ -1,0 +1,6 @@
+pandas
+requests
+beautifulsoup4
+scikit-learn 
+matplotlib 
+# selenium for scraping from dynamic websites (using javascript) 
