@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AQI Prediction</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .container {
+            max-width: 600px;
+            margin-top: 60px;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+        }
+        h2 {
+            text-align: center;
+            color: #007bff;
+            margin-bottom: 25px;
+        }
+        .form-label {
+            font-weight: 500;
+        }
+        .btn-primary {
+            width: 100%;
+            padding: 10px;
+        }
+        .prediction {
+            text-align: center;
+            font-size: 1.3rem;
+            margin-top: 20px;
+            color: #28a745;
+        }
+        .error {
+            text-align: center;
+            font-size: 1.1rem;
+            margin-top: 20px;
+            color: #dc3545;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>🌆 City Air Quality Prediction</h2>
+
+    <form action="/predict" method="POST">
+
+        <!-- City Dropdown -->
+        <div class="mb-3">
+            <label class="form-label">Select City:</label>
+            <select class="form-select" name="City" required>
+                <option value="">-- Choose City --</option>
+                {% for city in cities %}
+                    <option value="{{ city }}">{{ city }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <!-- Numeric Inputs -->
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label class="form-label">PM2.5:</label>
+                <input type="text" class="form-control" name="PM25" required>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label class="form-label">PM10:</label>
+                <input type="text" class="form-control" name="PM10" required>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label class="form-label">NO:</label>
+                <input type="text" class="form-control" name="NO" required>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label class="form-label">NO2:</label>
+                <input type="text" class="form-control" name="NO2" required>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label class="form-label">NOx:</label>
+                <input type="text" class="form-control" name="NOx" required>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label class="form-label">NH3:</label>
+                <input type="text" class="form-control" name="NH3" required>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label class="form-label">CO:</label>
+                <input type="text" class="form-control" name="CO" required>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label class="form-label">SO2:</label>
+                <input type="text" class="form-control" name="SO2" required>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label class="form-label">O3:</label>
+                <input type="text" class="form-control" name="O3" required>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Benzene:</label>
+                <input type="text" class="form-control" name="Benzene" required>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Toluene:</label>
+                <input type="text" class="form-control" name="Toluene" required>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Xylene:</label>
+                <input type="text" class="form-control" name="Xylene" required>
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Predict AQI</button>
+    </form>
+
+    {% if prediction_text %}
+        <div class="prediction">{{ prediction_text }}</div>
+    {% endif %}
+</div>
+
+</body>
+</html>
