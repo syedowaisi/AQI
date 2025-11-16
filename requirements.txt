@@ -6,4 +6,6 @@ matplotlib
 streamlit
 flask
 xgboost
+joblib
+numpy
 # selenium for scraping from dynamic websites (using javascript) 
